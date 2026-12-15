@@ -51,4 +51,9 @@ public class ProductService {
 
         return resultList;
     }
+
+    public List<Product> findContainingField(String field) {
+        Query query = entityManager.createQuery("SELECT p FROM Product p WHERE p.field LIKE '%" + field + "%'");
+        PreparedStatement stmt = conn.prepareStatement(query);
+    }
 }
