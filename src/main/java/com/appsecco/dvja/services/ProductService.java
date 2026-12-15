@@ -45,6 +45,7 @@ public class ProductService {
     }
 
     public List<Product> findContainingName(String name) {
+        name = "test";
         Query query = entityManager.createQuery("SELECT p FROM Product p WHERE p.name LIKE '%" + name + "%'");
         List<Product> resultList = query.getResultList();
 
